@@ -234,9 +234,10 @@ internal class UserInterface
         var stacks = _database.QueryAllFromStacks();
         var name = AnsiConsole.Ask<string>("Add a name :");
 
-        var existingNames = stacks.Select(s => s.Name).ToHashSet();
+        // StringComparer.OrdinalIgnoreCase.Equals(a, b); => would be more efficient to compare lowercase
+        var existingNames = stacks.Select(s => s.Name.ToLower()).ToHashSet();
 
-        while (existingNames.Contains(name))
+        while (existingNames.Contains(name.ToLower()))
         {
             AnsiConsole.MarkupLine($"[Orange1]The name is already used. Choose another name.[/]");
             name = AnsiConsole.Ask<string>("Add a name :");
