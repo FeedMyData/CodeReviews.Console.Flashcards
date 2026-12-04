@@ -135,21 +135,19 @@ internal class UserInterface
 
     void viewStack()
     {
-        while (true)
+        AnsiConsole.MarkupLine("[yellow]View [bold]STACKS[/][/]");
+        AnsiConsole.WriteLine();
+
+        List<Stack> stacks = _database.QueryAllFromStacks();
+        stacks.Sort((x, y) => x.Name.CompareTo(y.Name));
+
+        foreach (Stack stack in stacks)
         {
-            AnsiConsole.MarkupLine("[yellow]View [bold]STACKS[/][/]");
-            AnsiConsole.WriteLine();
-
-            List<Stack> stacks = _database.QueryAllFromStacks();
-            stacks.Sort((x, y) => x.Name.CompareTo(y.Name));
-
-            foreach (Stack stack in stacks)
-            {
-                AnsiConsole.MarkupLine(stack.Name);
-            }
-            AnsiConsole.WriteLine();
-            Displayer.GoBackPressKey();
+            AnsiConsole.MarkupLine(stack.Name);
         }
+
+        AnsiConsole.WriteLine();
+        Displayer.GoBackPressKey();
     }
 
     void ViewStudies()
