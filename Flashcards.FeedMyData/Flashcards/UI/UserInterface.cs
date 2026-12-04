@@ -147,12 +147,8 @@ internal class UserInterface
             {
                 AnsiConsole.MarkupLine(stack.Name);
             }
-
             AnsiConsole.WriteLine();
-            if (!AnsiConsole.Confirm("View another table?"))
-                break;
-
-            AnsiConsole.WriteLine();
+            Displayer.GoBackPressKey();
         }
     }
 
