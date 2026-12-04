@@ -288,11 +288,11 @@ internal class UserInterface
             if (AnswerIsCorrect(answer, f.Verso))
             {
                 score++;
-                AnsiConsole.MarkupLine($"[green]{Displayer.GoodAnswer()}[/]");
+                AnsiConsole.MarkupLine($"[green]{AnsiMarkup.Escape(Displayer.GoodAnswer())}[/]");
             }
 
             else
-                AnsiConsole.MarkupLine($"[red]{Displayer.WrongAnswer()} It was:[/] [bold]{f.Verso}[/]");
+                AnsiConsole.MarkupLine($"[red]{AnsiMarkup.Escape(Displayer.WrongAnswer())} It was:[/] [bold]{f.Verso}[/]");
 
 
             AnsiConsole.MarkupLine("[grey]Press any key to continue or Esc to exit.[/]");
